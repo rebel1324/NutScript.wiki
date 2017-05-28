@@ -1,1 +1,1 @@
-Welcome to the NutScript wiki!
+# https://nutscript.miraheze.org/wiki/Main_Page
