@@ -13,6 +13,53 @@ A `table` that holds items belonging to this inventory. The keys are numbers cor
 #### `id`
 A value that is used to identify a specific inventory instance. By default, the value is `-1`. Note that this does not need to be a number.
 
+## Hooks
+Hooks are methods which are usually called by something else rather than you calling them directly. They are for responding to some event, rather than causing something.
+
+#### `onDataChanged(key, oldValue, newValue)`
+This **shared** method is called when [`setData`](#setData) has been called with the same string `key`. `oldValue` contains the previous data value prior to setting the data, and `newValue` contains the new data set by the call to [`setData`](#setData).
+
+Example:
+```lua
+local Inventory = nut.Inventory:extend("Inventory")
+function Inventory:onDataChanged(key, oldValue, newValue)
+  -- The old behavior of onDataChanged.
+  self.BaseClass.onDataChanged(self, key, oldValue, newValue)
+  -- Do some extra stuff when "foo" data has been changed.
+  if (key == "foo") then
+    print("Foo changed from "..tostring(oldValue).." to "..tostring(newValue))
+  end
+end
+Inventory:register("test")
+
+-- Test the hook.
+Inventory:instance({foo = 123})
+  :next(function(inventory)
+    inventory:setData("foo", "bar")
+  end)
+```
+This will print _"Foo changed from 123 to bar"_.
+
+#### `onInstanced()`
+This **server** method is called after a new inventory instance has been made using the [`instance`](#instance) method. Note that this method is called on the new inventory instance itself.
+
+Example:
+```lua
+function Inventory:onInstanced()
+  print("A new inventory has been made with ID "..self:getID())
+end
+```
+
+#### `onLoaded()`
+This **server** method is called after an inventory instance and the inventory data has been loaded from storage.
+
+Example:
+```lua
+function Inventory:onLoaded()
+  print(self:getID().." is back from the database!")
+end
+```
+
 ## Methods
 #### `__eq(other)`
 This **shared** metamethod determines whether or not two inventory instances are equal. If `a` and `b` are two inventory instances, `a == b` is `true` if and only if `a:getID() == b:getID()`.
@@ -191,50 +238,6 @@ This **server** method loads all of the data for items in this inventory from th
 
 #### `new()`
 This **shared** method returns a new inventory object of this class. This does not actually save anything to the database.
-
-#### `onDataChanged(key, oldValue, newValue)`
-This **shared** method is called when [`setData`](#setData) has been called with the same string `key`. `oldValue` contains the previous data value prior to setting the data, and `newValue` contains the new data set by the call to [`setData`](#setData).
-
-Example:
-```lua
-local Inventory = nut.Inventory:extend("Inventory")
-function Inventory:onDataChanged(key, oldValue, newValue)
-  -- The old behavior of onDataChanged.
-  self.BaseClass.onDataChanged(self, key, oldValue, newValue)
-  -- Do some extra stuff when "foo" data has been changed.
-  if (key == "foo") then
-    print("Foo changed from "..tostring(oldValue).." to "..tostring(newValue))
-  end
-end
-Inventory:register("test")
-
--- Test the hook.
-Inventory:instance({foo = 123})
-  :next(function(inventory)
-    inventory:setData("foo", "bar")
-  end)
-```
-This will print _"Foo changed from 123 to bar"_.
-
-#### `onInstanced()`
-This **server** method is called after a new inventory instance has been made using the [`instance`](#instance) method. Note that this method is called on the new inventory instance itself.
-
-Example:
-```lua
-function Inventory:onInstanced()
-  print("A new inventory has been made with ID "..self:getID())
-end
-```
-
-#### `onLoaded()`
-This **server** method is called after an inventory instance and the inventory data has been loaded from storage.
-
-Example:
-```lua
-function Inventory:onLoaded()
-  print(self:getID().." is back from the database!")
-end
-```
 
 #### `register(typeID)`
 This **shared** method sets the type ID of the inventory class to the string `typeID`. This allows the inventory type to be identified by the string. `typeID` should be short and alphanumeric. Then, it sets up the inventory configuration using [`configure`](#configure), and stores information about the inventory type in NutScript so it can be used later.
