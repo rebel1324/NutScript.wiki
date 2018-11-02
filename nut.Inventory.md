@@ -124,3 +124,132 @@ inventory:setData("foo", "bar")
 print(inventory:getData("foo", "foo not set"))
 -- which would print "bar"
 ```
+
+#### `getID()`
+This **shared** method returns the ID of the inventory.
+
+#### `getItemCount(itemType)`
+This **shared** method returns the number of items whose `uniqueID` is equal to `itemType`.
+
+Example:
+```lua
+print(inventory:getItemCount("water"))
+```
+
+#### `getItems()`
+This **shared** method returns a `table` of all the items in this inventory where the key is a number containing the ID of an item and the value is the item instance itself.
+
+#### `getItemsByType(itemType)`
+This **shared** method returns a `table` containing item instances belonging to this inventory whose `uniqueID` is equal to `itemType`.
+
+#### `getItemsByUniqueID(itemType)`
+This is an alias for [`getItemsByType`](#getItemsByType).
+
+#### `getRecipients()`
+This **server** method returns a list of players who have access to the "repl" (short for replicate) action. This is used to determine who the inventory data should be replicated for, so they can access the data client-side.
+
+Example:
+```lua
+-- Client code:
+net.Receive("Test", function()
+  local inventory = nut.inventory.instances[net.ReadType()]
+  print("You are a recipient for ", inventory)
+end)
+-- Server code:
+util.AddNetworkString("Test")
+net.Start("Test")
+  net.WriteType(inventory:getID())
+net.Send(inventory:getRecipients())
+```
+
+#### `getType()`
+This **shared** method returns a string containing the type ID for this inventory that was set by [`register`](#register).
+
+#### `hasItem(itemType)`
+This **shared** method returns `true` if and only if the inventory contains at least one item whose `uniqueID` is equal to` itemType`.
+
+#### `initializeStorage(initialData)`
+This **server** method sets up where data for this inventory is saved. It returns a [promise](https://github.com/zserge/lua-promises/) with the new ID for the inventory. The default implementation creates a new entry in the `nut_inventories` table in the database. You can overwrite if you want to change how data for instances of this inventory class is stored. See [Inventory Storage](InventoryStorage) for more information.
+
+#### `instance(initialData)`
+This **server** method is for creating a new inventory instance with data of this inventory type. It takes one optional table parameter, `initialData`, which is the empty table `{}` by default. This sets what the data for this new inventory initially contains. This method then returns a [promise](https://github.com/zserge/lua-promises/) which resolves to an inventory instance after all of the inventory data has been set up.
+
+Example:
+
+Assuming you are using the grid inventory plugin, you could write
+```lua
+FindMetaTable("GridInv"):instance({w = 2, h = 3})
+  :next(function(inventory)
+    print("New inventory:", inventory)
+    print("w = "..inventory:getData("w", "unknown width"))
+    print("h = "..inventory:getData("h", "unknown height"))
+  end)
+```
+
+#### `loadItems()`
+This **server** method loads all of the data for items in this inventory from the database, then creates an object for each item loaded, and stores it in the inventory. After all items have been loaded, the [`onItemsLoaded`](#onItemsloaded) method is called with one argument: a table containing all of the loaded items.
+
+#### `new()`
+This **shared** method returns a new inventory object of this class. This does not actually save anything to the database.
+
+#### `onDataChanged(key, oldValue, newValue)`
+This **shared** method is called when [`setData`](#setData) has been called with the same string `key`. `oldValue` contains the previous data value prior to setting the data, and `newValue` contains the new data set by the call to [`setData`](#setData).
+
+Example:
+```lua
+local Inventory = nut.Inventory:extend("Inventory")
+function Inventory:onDataChanged(key, oldValue, newValue)
+  -- The old behavior of onDataChanged.
+  self.BaseClass.onDataChanged(self, key, oldValue, newValue)
+  -- Do some extra stuff when "foo" data has been changed.
+  if (key == "foo") then
+    print("Foo changed from "..tostring(oldValue).." to "..tostring(newValue))
+  end
+end
+Inventory:register("test")
+
+-- Test the hook.
+Inventory:instance({foo = 123})
+  :next(function(inventory)
+    inventory:setData("foo", "bar")
+  end)
+```
+This will print _"Foo changed from 123 to bar"_.
+
+#### `onInstanced()`
+This **server** method is called after a new inventory instance has been made using the [`instance`](#instance) method. Note that this method is called on the new inventory instance itself.
+
+Example:
+```lua
+function Inventory:onInstanced()
+  print("A new inventory has been made with ID "..self:getID())
+end
+```
+
+#### `onLoaded()`
+This **server** method is called after an inventory instance and the inventory data has been loaded from storage.
+
+#### `register(typeID)`
+This **shared** method sets the type ID of the inventory class to the string `typeID`. This allows the inventory type to be identified by the string. `typeID` should be short and alphanumeric. Then, it sets up the inventory configuration using [`configure`](#configure), and stores information about the inventory type in NutScript so it can be used later.
+
+Example:
+```lua
+local CoolInventory = nut.Inventory:extend("CoolInventory")
+CoolInventory:register("cool")
+```
+
+#### `remove(itemID)`
+
+#### `removeItem(itemID, preserveItem)`
+
+#### `restoreFromStorage(id)`
+
+#### `setData(key, value)`
+
+#### `show(parent)`
+
+#### `sync(recipients)`
+
+#### `syncData(key, recipients)`
+
+#### `syncItemAdded(item)`
