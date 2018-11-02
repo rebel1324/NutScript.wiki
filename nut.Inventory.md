@@ -229,6 +229,13 @@ end
 #### `onLoaded()`
 This **server** method is called after an inventory instance and the inventory data has been loaded from storage.
 
+Example:
+```lua
+function Inventory:onLoaded()
+  print(self:getID().." is back from the database!")
+end
+```
+
 #### `register(typeID)`
 This **shared** method sets the type ID of the inventory class to the string `typeID`. This allows the inventory type to be identified by the string. `typeID` should be short and alphanumeric. Then, it sets up the inventory configuration using [`configure`](#configure), and stores information about the inventory type in NutScript so it can be used later.
 
@@ -239,17 +246,73 @@ CoolInventory:register("cool")
 ```
 
 #### `remove(itemID)`
+This **server** method removes the item whose ID is the number `itemID` from this inventory, if it contains it. By default, the implementation just delegates to [`removeItem`](#removeItem). However, you can overwrite this method. If you do, you *must* support calls to this method where the only parameter is a number containing the ID of some item.
+
+Example:
+
+Suppose `inventory` is some inventory instance and `item` is some item instance.
+```lua
+inventory:removeItem(item:getID())
+```
 
 #### `removeItem(itemID, preserveItem)`
+This **server** method removes the item whose ID is the number `itemID` from this inventory without any validation. If `preserveItem` is `true`, then the item is not deleted. Otherwise, the item is deleted as well. This method updates the database to reflect the removal of the item. Also, the removal is replicated to the client-side. This method returns a [promise](https://github.com/zserge/lua-promises/) that is resolved after the item has been removed from the inventory.
+
+Example:
+
+Suppose `inventory` is some inventory instance and `item` is some item instance.
+```lua
+inventory:removeItem(item:getID())
+```
 
 #### `restoreFromStorage(id)`
+This **server** method is called when some inventory with a certain ID needs to be loaded. If this inventory type is responsible for loading that inventory ID in particular, then a promise that resolves to an inventory should be returned.
+This allows for custom data storage of inventories.
+
+Example: [Inventory with data saved in a file](https://gist.github.com/brianhang/886bf4b352965701b0580ab9dcc1b4a5)
 
 #### `setData(key, value)`
+This **server** method stores some `value` in the inventory which can later be accessed by [`getData`](#getData) using the string `key`. After the data is set, the database is updated to make the data change persistent and [`syncData`](#syncData) is called to replicate the data change to the client-side. Finally, [`onDataChanged`](#onDataChanged) is called, passing in `key`, the previous data value corresponding to `key`, and `value`. The following types of values *can not* be set:
+* Functions
+* Entities
+
+Also, `Vector` and `Angle` value end up being converted back to an array with numeric keys when restored. Moreover, try to keep the length of `key` short.
+
+Example:
+
+Suppose `inventory` is some inventory instance.
+```lua
+inventory:setData("foo", "bar")
+inventory:setData("baz", 123)
+```
 
 #### `show(parent)`
+This **client** method creates a view for the inventory. It does so by calling the `CreateInventoryPanel` hook, passing in the inventory and parent as the first and second arguments, respectively. The panel returned by the hook is stored in `nut.gui["inv"..id]` where `id` is the ID of the inventory. So, if your inventory has ID 123, you can access the panel for it with `nut.gui.inv123`.
+
+Example:
+```lua
+inventory:show()
+-- or, if you want the panel parented to some other one, then
+local frame = vgui.Create("DFrame")
+frame:SetSize(512, 512)
+frame:Center()
+frame:MakePopup()
+
+inventory:show(frame)
+```
 
 #### `sync(recipients)`
+This **server** method sends all the data for the inventory and the items in the inventory to `recipients`, a `Player` or a table of `Player`s. This allows the inventory instance to be accessed on the client-side. `recipients` defaults to the result of the [`getRecipients`](#getRecipients) method.
+
+Example:
+
+```lua
+inventory:sync(player.GetAll())
+```
+This makes the inventory available to everyone on the client-side.
 
 #### `syncData(key, recipients)`
+This **server** method replicates the data value corresponding to `key` to `recipients` (a `Player` or a table of `Player`s), so that data can be accessed on the client-side. `recipients` defaults to the result of the [`getRecipients`](#getRecipients) method.
 
 #### `syncItemAdded(item)`
+This **server** method replicates the addition of `item` to the inventory on the client-side. The players who receive the data are determined by the result of the [`getRecipients`](#getRecipients) method.
