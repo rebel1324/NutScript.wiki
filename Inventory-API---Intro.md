@@ -19,16 +19,16 @@ PLUGIN.desc = "Creates a new inventory type."
 ```
 
 ## Creating an Inventory Class
-The Inventory API comes with a base class which can be extended to add additional features. TIt is available in a global variable named `nutInventory`. The `nutInventory` class contains some basic boilerplate code for an inventory and should be used as a starting point for a new inventory type. To create a new inventory type, we extend the `nutInventory`. This can be done by writing
+The Inventory API comes with a base class which can be extended to add additional features. TIt is available in a global variable named `nut.Inventory`. The `nut.Inventory` class contains some basic boilerplate code for an inventory and should be used as a starting point for a new inventory type. To create a new inventory type, we extend the `nut.Inventory`. This can be done by writing
 ```lua
-local MyInventory = nutInventory:extend("MyInventory")
+local MyInventory = nut.Inventory:extend("MyInventory")
 ```
 The `extend` method takes one string parameter, which is the name of the class. It returns a new inventory class which one can overwrite methods in to add new functionality. Note that `MyInventory` can also be extended later to add even more functionality on top of whatever additional functionality it has. This can be done by using
 ```lua
 local MyOtherInventory = MyInventory:extend("MyOtherInventory")
 ```
 
-Note: The members of the inventory you extend can be accessed within the newly created inventory using the `BaseClass` member. For example, with the `MyInventory` object, you can use `MyInventory.BaseClass.getType` to access the original `getType` method for an inventory. This is useful if you really do just want to add additional functionality, rather than completely overwriting something of the `nutInventory` class.
+Note: The members of the inventory you extend can be accessed within the newly created inventory using the `BaseClass` member. For example, with the `MyInventory` object, you can use `MyInventory.BaseClass.getType` to access the original `getType` method for an inventory. This is useful if you really do just want to add additional functionality, rather than completely overwriting something of the `nut.Inventory` class.
 
 ## Registering
 After creating the class, you can overwrite any methods of the inventory class or add more members to store some additional data. But, after all of that, the inventory must be registered before use so NutScript understands your new inventory type. The inventory class contains a `register` method which takes one string as a parameter. This string is a unique identifier for the inventory type. It should be short and be alphanumeric. To register the `MyInventory` class, write
@@ -42,10 +42,10 @@ PLUGIN.name = "My Inventory"
 PLUGIN.author = "You"
 PLUGIN.desc = "Creates a new inventory type."
 
-local MyInventory = nutInventory:extend("MyOtherInventory")
+local MyInventory = nut.Inventory:extend("MyOtherInventory")
 MyInventory:register("myinv")
 ```
 
 When the plugin runs, it will create a new inventory type (which does not do much besides hold items) identified by "myinv".
 
-In the next part, we will go over the methods that come with the `nutInventory` class and how to overwrite these methods to add some more features to `MyInventory`.
+In the next part, we will go over the methods that come with the `nut.Inventory` class and how to overwrite these methods to add some more features to `MyInventory`.
