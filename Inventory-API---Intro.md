@@ -48,4 +48,4 @@ MyInventory:register("myinv")
 
 When the plugin runs, it will create a new inventory type (which does not do much besides hold items) identified by "myinv".
 
-In the next part, we will go over the methods that come with the `nut.Inventory` class and how to overwrite these methods to add some more features to `MyInventory`.
+In the [next part](https://github.com/rebel1324/NutScript/wiki/Inventory---Creating-Instances), we will go over how to use our inventory class to create inventories.
