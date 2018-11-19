@@ -1,6 +1,8 @@
 # Inventory Guide
 In NutScript, an inventory is an object that contains items. This guide will go over concepts for creating an inventory. The result of this guide should be an inventory with a maximum capacity.
 
+**The reader is assumed to have moderate knowledge of Lua and to understand basic [object-oriented programming](https://en.wikipedia.org/wiki/Object-oriented_programming) principles.**
+
 # Inventory Types
 NutScript provides methods to define different types of inventories using a common interface. This makes it easy to create custom inventory types with ease. For example, the grid inventory plugin included with NutScript uses the Inventory API to create *a grid inventory*. Grid inventories allow items to have a width and height, which form a rectangles that take up space in a 2D grid.
 <p align="center">
