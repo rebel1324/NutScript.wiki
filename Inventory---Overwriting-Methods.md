@@ -1,5 +1,5 @@
 # Overwriting Methods
-In the previous part, we went over how to create instances of our `MyInventory` inventory and to use some methods of the [Inventory](https://github.com/rebel1324/NutScript/wiki/nut.Inventory) class. In particular, we used the [`add`](https://github.com/rebel1324/NutScript/wiki/nut.Inventory#additem) method. However, using this method can be annoying as we need to instantiate an item, then call the method with the new item instance every time we want to add an item to our inventory.
+In the [previous part](https://github.com/rebel1324/NutScript/wiki/Inventory---Creating-Instances), we went over how to create instances of our `MyInventory` inventory and to use some methods of the [Inventory](https://github.com/rebel1324/NutScript/wiki/nut.Inventory) class. In particular, we used the [`add`](https://github.com/rebel1324/NutScript/wiki/nut.Inventory#additem) method. However, using this method can be annoying as we need to instantiate an item, then call the method with the new item instance every time we want to add an item to our inventory.
 
 In this part, we will go over how to overwrite methods in our `MyInventory` class so we can add an item to our inventory given its string item type.
 
