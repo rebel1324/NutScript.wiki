@@ -47,5 +47,23 @@ end
 
 This is useful if you really do want to extend functionality, rather than completely changing functionality.
 
+**Note:** Part of the framework relies on the `add` method that has an item instance as its first argument. So, we should make the following patch to the above method:
+```lua
+function MyInventory:add(itemInstanceOrType)
+  -- If the first argument is an item, just delegate to the original `add` method.
+  if (nut.item.isItem(itemInstanceOrType)) then
+    return self.BaseClass.add(self, itemInstanceOrType)
+  end
+  local itemType = itemInstanceOrType
+
+  return nut.item.instance(itemType)
+    :next(function(item)
+      -- Note we do not use the colon syntax since we do not want to
+      -- pass in self.BaseClass as the first argument!
+      return self.BaseClass.add(self, item)
+    end)
+end
+```
+
 ## Testing
 Now, you can try creating an instance of the `MyInventory` class and call the `add` method with a string as the first argument. For example, if you have a "water" item, you would use `inventory:add("water")` where `inventory` is an instance of `MyInventory`.
