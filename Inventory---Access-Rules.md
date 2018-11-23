@@ -1,5 +1,7 @@
 # Access Rules
-Inventories typically have some constraints. For example, inventories usually have some sort of maximum number of items it can hold. The inventory class we made so far does not have any constraints, so it can hold an arbitrary number of items. Recall in the beginning of the tutorial, the end result would be a simple inventory with a maximum capacity. In this part, we will go over how to make sure that `MyInventory` inventories can only hold a finite number of items using *access rules*.
+Inventories typically have some constraints. For example, inventories usually have some sort of maximum number of items it can hold. The inventory class we made so far does not have any constraints, so it can hold an arbitrary number of items. 
+
+Recall in the beginning of the tutorial, the end result would be a simple inventory with a maximum capacity. In this part, we will go over how to make sure that `MyInventory` inventories can only hold a finite number of items using *access rules*. This will build on the code from the [previous part](https://github.com/rebel1324/NutScript/wiki/Inventory---Overwriting-Methods).
 
 ## Definition
 An *access rule* is a function that takes as input an inventory instance, a string describing an inventory action, and a context. A context is a table which will hold some information about the action. This function then returns one of the following:
