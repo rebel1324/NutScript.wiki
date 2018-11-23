@@ -69,4 +69,4 @@ lua_run PrintTable(myInstance:getItems())
 ```
 The output is blank as the `myInstance` inventory has no items.
 
-In the next part, we will go over overwriting inventory methods to make the `MyInventory` class more useful.
+In the [next part](https://github.com/rebel1324/NutScript/wiki/Inventory---Overwriting-Methods), we will go over overwriting inventory methods to make the `MyInventory` class more useful.
