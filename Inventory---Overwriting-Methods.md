@@ -67,3 +67,6 @@ end
 
 ## Testing
 Now, you can try creating an instance of the `MyInventory` class and call the `add` method with a string as the first argument. For example, if you have a "water" item, you would use `inventory:add("water")` where `inventory` is an instance of `MyInventory`.
+
+## Next
+In the [next part](https://github.com/rebel1324/NutScript/wiki/Inventory---Access-Rule), we will limit how many items can be added to our inventory using *access rules*.
