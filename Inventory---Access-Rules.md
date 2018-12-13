@@ -108,3 +108,21 @@ The "repl" action is used to determine which players are allowed to see inventor
 | Key | Description |
 |---|---|
 | `client` | The player that is being checked. Returning `true` means the player will have state changes replicated client-side. |
+
+## Removing Access Rules
+You may want some of your access rules to be temporary. You can use the `Inventory:removeAccessRule(rule)` method. Given a reference to an access rule added before, it removes the access rule from the inventory. For example, you may add an access rule somewhere like:
+```lua
+function AllowEverything(inventory, action, context)
+    return true
+end
+
+-- With some inventory instance:
+someInventory:addAccessRule(AllowEverything)
+```
+Later on, you can remove the access rule using:
+```lua
+someInventory:removeAccessRule(AllowEverything)
+```
+
+
+If you are going to create a temporary function for your access rule, it is important you save a reference to it somewhere so you can remove the access rules later on. Access rules are removed by value, so the argument for `removeAccessRule` must be the same value as the one passed into `addAccessRule`.
