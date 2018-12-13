@@ -107,7 +107,7 @@ The "nice name" for a faction is the name of the faction file after the "sh_" pr
 If you have the index of the faction (the value is `FACTION.index` that should have been stored in a global variable), you can use `nut.faction.indices[index]` where `index` is a number with the value of the faction index.
 
 ## Player Limits
-You can limit the number of online players for a specific faction using `FACTION.limit`. You can simply set `FACTION.limit` to a number, where that number is the maximum number of players in that faction allowed at one time. For example,
+You can limit the number of online players for a specific faction using `FACTION.limit`. Simply set `FACTION.limit` to a number, where that number is the maximum number of players in that faction allowed at one time. For example,
 ```lua
 FACTION.limit = 5
 ```
