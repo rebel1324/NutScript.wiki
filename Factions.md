@@ -105,3 +105,27 @@ The `FACTION` table is no longer available after the file for the faction loads.
 The "nice name" for a faction is the name of the faction file after the "sh_" prefix, but before the ".lua" extension. For example, if your faction file was called `sh_citizen.lua`, the nice name is "citizen". You can access faction data using the nice name with `nut.faction.list[niceName]` where `niceName` is a string containing the nice name.
 
 If you have the index of the faction (the value is `FACTION.index` that should have been stored in a global variable), you can use `nut.faction.indices[index]` where `index` is a number with the value of the faction index.
+
+## Player Limits
+You can limit the number of online players for a specific faction using `FACTION.limit`. You can simply set `FACTION.limit` to a number, where that number is the maximum number of players in that faction allowed at one time. For example,
+```lua
+FACTION.limit = 5
+```
+means only five players are allowed to be in that faction at one time.
+
+
+In some cases, it may be more useful to have the limit as a percentage of the number of players on the server. Instead of using a whole number, simply use a decimal number less than 1. For example, to make it so only 1/4th of the players on the server are allowed to be in a specific faction, you would have
+```lua
+FACTION.limit = 0.25
+```
+
+
+If you need more control over the limit, you can use the `FACTION:onCheckLimitReached(character, client)` function. This is a function that should return `true` if the limit has been reached (that is, the player is not allowed to load a character of that faction), or `false` otherwise. For example, you could make the limit a percentage of the number of players on another faction:
+```lua
+function FACTION:onCheckLimitReached(character, client)
+    return team.NumPlayers(self.index) < math.Round(team.NumPlayers(FACTION_OTHER) * 0.25)
+end
+```
+
+
+Similarly, there is the `CheckFactionLimitReached(faction, character, client)` hook. It is similar to the function above, except `faction` is the faction table for some faction. The [default implementation](https://github.com/rebel1324/NutScript/blob/44a1b50fd980c99a7144d1623d8e3f7697a180a0/gamemode/core/hooks/sh_hooks.lua#L285) actually implements the above features.
