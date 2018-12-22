@@ -21,8 +21,9 @@ A *model class* is a collection of translations for player animations to animati
 ## Animation Setup
 To make player animations work for models that are not normal player models (e.g. NPC models from HL2), one must set the appropriate model class for the model. To do this, you must call the following function shared:
 ```lua
-nut.anim.setModelClass(modelPath, class)
+nut.anim.setModelClass("models/your/model.mdl", "MODEL CLASS HERE")
 ```
+The first argument is a string containing the path to your model. The second argument is a string containing one of the model classes [listed above](https://github.com/rebel1324/NutScript/wiki/Player-Animations#model-classes).
 
 
 For example, in your schema's `sh_schema.lua` file (or plugin's `sh_plugin.lua` file), you would add:
